@@ -145,17 +145,24 @@ Copy-Item "file.txt" "backup.txt" -Force  # 強制複製，即使目標已存在
 ```
 #### 3-1.) 實際應用場景：
 ```powershell
-# 1. 詳細資訊查看：
+# 1. 詳細資訊查看(資訊顯示參數)：
 # 不使用開關參數
 Get-Process chrome
 # 使用 -Verbose 開關參數查看詳細執行過程
 Get-Process chrome -Verbose
 
-# 2. 安全操作：
-# 使用 -WhatIf 預覽操作結果
+# 2. 安全操作(執行控制參數)：
+# 使用 -WhatIf 預覽操作結果，模擬執行命令但不實際執行
 Remove-Item "important.txt" -WhatIf
-# 使用 -Confirm 在執行前確認
+# 輸出範例：
+# What if: 即將刪除檔案 'C:\test.txt'
+
+# 使用 -Confirm 在執行前確認，在執行命令前要求使用者確認
 Remove-Item "important.txt" -Confirm
+# 輸出範例：
+# 確認
+# 是否確定要執行此操作?
+# [Y] 是  [N] 否  [S] 暫停  [?] 說明 (預設值為 "Y"):
 
 # 3. 強制操作：
 # 一般複製可能會因檔案已存在而失敗
