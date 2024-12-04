@@ -119,8 +119,20 @@ Get-Process "notepad" 1234
 開關參數就像是一個開關，只有「開」和「關」兩種狀態，不需要額外的值。就像電燈開關一樣，你只需要切換它，不需要告訴它要開到多亮。
 ```powershell
 # 1. 基本的開關參數用法
+# -Verbose：顯示詳細執行資訊
 Get-Process -Verbose    # 顯示詳細執行資訊
+# 輸出範例：
+# VERBOSE: 正在查詢進程清單...
+# VERBOSE: 發現 82 個進程...
+
+# -Debug：顯示偵錯層級的詳細資訊
+Get-Process -Debug
+# 輸出範例：
+# DEBUG: 正在初始化進程查詢...
+# DEBUG: 正在載入進程資訊...
+
 Get-ChildItem -Recurse  # 遞迴列出所有子目錄的內容
+
 Copy-Item "file.txt" "backup.txt" -Force  # 強制複製，即使目標已存在
 
 # 2. 常見的開關參數
