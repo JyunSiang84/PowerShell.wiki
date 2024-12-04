@@ -25,6 +25,14 @@ PowerShell 的動詞代表了操作的類型：
 - Clear-  : 清除資料
 
 # 二、參數系統
+常用通用參數
+- -Verbose       # 顯示詳細資訊
+- -Debug         # 顯示偵錯資訊
+- -ErrorAction   # 錯誤處理方式
+- -WhatIf        # 模擬執行
+- -Confirm       # 執行前確認
+- -ErrorVariable # 錯誤變數名稱
+
 ## 1. 命令探索
 命令探索是學習和使用 PowerShell 的基礎：
 ### 1.) 查詢命令
@@ -297,13 +305,7 @@ finally {
 
 
 
-# 7. 常用通用參數
-- -Verbose       # 顯示詳細資訊
-- -Debug         # 顯示偵錯資訊
-- -ErrorAction   # 錯誤處理方式
-- -WhatIf        # 模擬執行
-- -Confirm       # 執行前確認
-- -ErrorVariable # 錯誤變數名稱
+
 
 
 ## 檔案系統命令
