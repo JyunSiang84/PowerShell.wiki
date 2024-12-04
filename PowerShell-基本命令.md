@@ -125,6 +125,7 @@ Get-Process "notepad" 1234
 
 ### B2-3.) 開關參數：不需要值的參數 （不需要值）
 開關參數就像是一個開關，只有「開」和「關」兩種狀態，不需要額外的值。就像電燈開關一樣，你只需要切換它，不需要告訴它要開到多亮。
+
 ```powershell
 # 1. 基本的開關參數用法
 # -Verbose：顯示詳細執行資訊
@@ -151,7 +152,9 @@ Copy-Item "file.txt" "backup.txt" -Force  # 強制複製，即使目標已存在
 -WhatIf      # 模擬執行，顯示會發生什麼但不實際執行
 -Recurse     # 遞迴處理子目錄
 ```
-#### 3-1.) 實際應用場景：
+
+#### B2-3-1.) 實際應用場景：
+
 ```powershell
 # 1. 詳細資訊查看(資訊顯示參數)：
 # 不使用開關參數
@@ -178,18 +181,19 @@ Copy-Item "source.txt" "target.txt"
 # 使用 -Force 強制覆蓋現有檔案
 Copy-Item "source.txt" "target.txt" -Force
 ```
-#### 3-2.) 開關參數的特點：
+
+#### B2-3-2.) 開關參數的特點：
 - 不需要額外的值
 - 可以直接使用或省略
 - 通常用於控制命令的行為
 - 可以組合使用多個開關參數
 
-#### 3-3.) 命名慣例：
+#### B2-3-3.) 命名慣例：
 - 開關參數通常使用形容詞或動詞
 - 名稱應該能清楚表達其功能
 - 常見的有：Verbose, Force, Confirm, Debug, Quiet, Silent 等
 
-#### 3-4.) 使用建議：
+#### B2-3-4.) 使用建議：
 ```powershell
 # 1. 安全性考量：
 # 先用 -WhatIf 測試
@@ -206,7 +210,7 @@ Get-Process -Verbose -Debug
 Install-Module PowerShellGet -Force
 ```
 
-### 4.) 多值參數：傳入多個值 (多個參數值)
+### B2-4.) 多值參數：傳入多個值 (多個參數值)
 ```powershell
 Get-Process -Verbose
 ```
