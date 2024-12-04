@@ -1,4 +1,6 @@
 # 1. 基本命令結構 (Cmdlet 結構)
+PowerShell 命令（又稱 Cmdlet）遵循一個特定的格式：動詞-名詞
+
 動詞-名詞 [-參數名稱] [參數值]
 
 ## 常用動詞：
@@ -13,8 +15,9 @@
 - Import- : 匯入資料
 - Export- : 匯出資料
 
-
 # 2. 參數使用方式
+`Get-Process`: 查看進程
+
 ## 2.1 具名參數
 Get-Process -Name "notepad" -Id 1234
 
@@ -55,23 +58,19 @@ Get-Process | Sort-Object CPU | Select-Object -First 5
 -or  # 邏輯或
 -not # 邏輯非
 
-###############################################
 # 5. 資料輸出格式化
-###############################################
 ## 5.1 基本輸出格式
-命令 | Format-Table    # 表格形式
-命令 | Format-List     # 列表形式
-命令 | Format-Wide     # 寬型顯示
-命令 | Format-Custom   # 自訂顯示
+- 命令 | Format-Table    # 表格形式
+- 命令 | Format-List     # 列表形式
+- 命令 | Format-Wide     # 寬型顯示
+- 命令 | Format-Custom   # 自訂顯示
 
 ## 5.2 輸出到檔案
-命令 | Out-File -FilePath "路徑"
-命令 | Export-Csv -Path "路徑"
-命令 | Export-Excel -Path "路徑"  # 需要安裝模組
+- 命令 | Out-File -FilePath "路徑"
+- 命令 | Export-Csv -Path "路徑"
+- 命令 | Export-Excel -Path "路徑"  # 需要安裝模組
 
-###############################################
 # 6. 錯誤處理
-###############################################
 try {
     # 可能發生錯誤的命令
     Get-Process -Name "非存在程序"
@@ -84,41 +83,28 @@ finally {
     # 最後一定會執行的程式碼
 }
 
-###############################################
 # 7. 常用通用參數
-###############################################
--Verbose       # 顯示詳細資訊
--Debug         # 顯示偵錯資訊
--ErrorAction   # 錯誤處理方式
--WhatIf        # 模擬執行
--Confirm       # 執行前確認
--ErrorVariable # 錯誤變數名稱
+- -Verbose       # 顯示詳細資訊
+- -Debug         # 顯示偵錯資訊
+- -ErrorAction   # 錯誤處理方式
+- -WhatIf        # 模擬執行
+- -Confirm       # 執行前確認
+- -ErrorVariable # 錯誤變數名稱
 
-###############################################
 # 8. 說明文件查詢
-###############################################
-Get-Help 命令名稱              # 基本說明
-Get-Help 命令名稱 -Detailed    # 詳細說明
-Get-Help 命令名稱 -Examples    # 範例
-Get-Help 命令名稱 -Full        # 完整說明
-Get-Help 命令名稱 -Online      # 線上說明
+`Get-Help`: 獲取命令幫助
 
-## 操作的規則：
-PowerShell 命令（又稱 Cmdlet）遵循一個特定的格式：動詞-名詞
-### 主要的動詞包括：
-- Get (獲取)
-- Set (設置)
-- New (新建)
-- Remove (移除)
-- Start (啟動)
-- Stop (停止)
-- Add (添加)
-- Clear (清除)
+- Get-Help 命令名稱              # 基本說明
+- Get-Help 命令名稱 -Detailed    # 詳細說明
+- Get-Help 命令名稱 -Examples    # 範例
+- Get-Help 命令名稱 -Full        # 完整說明
+- Get-Help 命令名稱 -Online      # 線上說明
+
+
 
 ## 基本操作命令
 - `Get-Command`: 查詢可用命令
-- `Get-Help`: 獲取命令幫助
-- `Get-Process`: 查看進程
+
 
 ## 檔案系統命令
 - `Get-ChildItem`: 列出目錄內容
