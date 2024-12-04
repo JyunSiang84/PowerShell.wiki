@@ -214,24 +214,27 @@ Install-Module PowerShellGet -Force
 ```powershell
 Get-Process -Verbose
 ```
-# 三、進階功能
-## 1. 管道操作 管道命令 (Pipeline)
+# C. 檔案系統操作
+檔案系統操作是 PowerShell 中最常用的功能之一，讓我們能夠有效地管理檔案和目錄。
+
+# D. 進階功能
+## D1. 管道操作 管道命令 (Pipeline)
 管道是 PowerShell 最強大的功能之一：
-#### 1-1.) 基本管道：將一個命令的輸出傳給另一個命令
+#### D1-1.) 基本管道：將一個命令的輸出傳給另一個命令
 命令1 | 命令2
 ```powershell
 Get-Process | Sort-Object CPU
 ```
 
-#### 1-2.) 多重管道：串連多個命令
+#### D1-2.) 多重管道：串連多個命令
 命令1 | 命令2 | 命令3
 ```powershell
 Get-Process | Sort-Object CPU | Select-Object -First 5
 ```
 
-## 2. 運算子
+## D2. 運算子
 運算子用於比較和邏輯操作：
-### 2-1.) 比較運算子
+### D2-1.) 比較運算子
 - -eq  # 等於
 - -ne  # 不等於
 - -gt  # 大於
@@ -241,14 +244,14 @@ Get-Process | Sort-Object CPU | Select-Object -First 5
 - -like # 模式匹配
 - -match # 正則表達式匹配
 
-### 2-2.) 邏輯運算子
+### D2-2.) 邏輯運算子
 - -and # 邏輯和
 - -or  # 邏輯或
 - -not # 邏輯非
 
-## 3. 輸出格式化
+## D3. 輸出格式化
 PowerShell 提供多種輸出格式：
-### 3-1.) 基本輸出格式
+### D3-1.) 基本輸出格式
 ```powershell
 命令 | Format-Table    # 表格形式
 命令 | Format-List     # 列表形式
@@ -256,15 +259,15 @@ PowerShell 提供多種輸出格式：
 命令 | Format-Custom   # 自訂顯示
 ```
 
-### 3-2.) 檔案輸出
+### D3-2.) 檔案輸出
 ```powershell
 命令 | Out-File -FilePath "路徑"
 命令 | Export-Csv -Path "路徑"
 命令 | Export-Excel -Path "路徑"  # 需要安裝模組
 ```
 
-# 四、錯誤處理與除錯
-## 1. 錯誤處理結構
+# E.錯誤處理與除錯
+## E1. 錯誤處理結構
 ```powershell
 try {
     # 可能發生錯誤的命令
@@ -280,7 +283,7 @@ finally {
 }
 
 ```
-## 2. 說明文件查詢
+## E2. 說明文件查詢
 `Get-Help`: 獲取命令幫助
 - Get-Help 命令名稱              # 基本說明
 - Get-Help 命令名稱 -Detailed    # 詳細說明
@@ -288,33 +291,14 @@ finally {
 - Get-Help 命令名稱 -Full        # 完整說明
 - Get-Help 命令名稱 -Online      # 線上說明
 
-# 五、最佳實務
-## 1. 命令撰寫建議
+# F. 最佳實務
+## F1. 命令撰寫建議
 - 善用 Tab 鍵自動完成功能
 - 使用 Get-Help 查詢不熟悉的命令
 - 先用 -WhatIf 測試危險操作
 - 適當使用管道減少中間變數
 
-## 2. 效能考量
+## F2. 效能考量
 - 避免在大型集合中使用管道
 - 善用篩選參數減少處理量
 - 考慮使用 .NET 方法提升效能
-
-
----------------------------------------
-
-
-
-
-
-
-
-
-
-
-## 檔案系統命令
-- `Get-ChildItem`: 列出目錄內容
-- `New-Item`: 創建新檔案或目錄
-- `Remove-Item`: 刪除檔案或目錄
-
-
