@@ -216,7 +216,170 @@ Get-Process -Verbose
 ```
 # C. 檔案系統操作
 檔案系統操作是 PowerShell 中最常用的功能之一，讓我們能夠有效地管理檔案和目錄。
+## C1. 基本檔案操作
 
+### C1-1.) 列出目錄內容 (Get-ChildItem)
+Get-ChildItem 命令（別名：ls 或 dir）用於列出目錄的內容，就像是在檔案總管中查看資料夾一樣。
+
+```powershell
+# 基本用法：列出當前目錄內容
+Get-ChildItem
+
+# 列出特定路徑的內容
+Get-ChildItem -Path C:\Users
+
+# 使用篩選器只顯示特定檔案
+Get-ChildItem -Filter *.txt
+
+# 遞迴列出所有子目錄的內容
+Get-ChildItem -Recurse
+
+# 組合使用：遞迴查找所有 PDF 檔案
+Get-ChildItem -Path C:\Documents -Filter *.pdf -Recurse
+```
+
+### C1-2.) 創建新檔案或目錄 (New-Item)
+New-Item 命令用於創建新的檔案或目錄，提供了靈活的創建選項。
+```powershell
+# 創建新檔案
+New-Item -Path "test.txt" -ItemType File
+
+# 創建新目錄
+New-Item -Path "NewFolder" -ItemType Directory
+
+# 創建檔案並添加內容
+New-Item -Path "log.txt" -ItemType File -Value "初始日誌內容"
+
+# 在指定路徑創建多層目錄
+New-Item -Path "C:\Parent\Child\Grandchild" -ItemType Directory -Force
+```
+
+### C1-3.) 刪除檔案或目錄 (Remove-Item)
+Remove-Item 命令用於刪除檔案系統中的項目，需要謹慎使用。
+```powershell
+# 刪除單個檔案
+Remove-Item "unwanted.txt"
+
+# 刪除目錄及其所有內容
+Remove-Item "OldFolder" -Recurse
+
+# 使用 -WhatIf 預覽將要刪除的項目
+Remove-Item "*.tmp" -WhatIf
+
+# 強制刪除唯讀檔案
+Remove-Item "readonly.txt" -Force
+```
+## C2. 進階檔案操作
+owerShell 提供了強大的檔案複製和移動功能，讓我們能夠有效管理檔案系統。這些操作就像是在檔案總管中的剪下、複製、貼上，但具有更多的控制選項和自動化能力。
+
+### C2-1.) 檔案複製和移動
+Copy-Item 命令用於複製檔案和目錄，其工作方式類似於在檔案總管中的複製貼上操作。
+
+#### C2-1-1.) Copy-Item 命令詳解
+```powershell
+# 複製檔案
+Copy-Item "source.txt" "destination.txt"
+# 這行命令會建立 source.txt 的精確複本，如果目標檔案已存在，預設會產生錯誤
+
+# 複製整個目錄
+Copy-Item "SourceFolder" "DestFolder" -Recurse
+# -Recurse 參數確保複製目錄的所有內容，包括子目錄和檔案
+# 如果不使用 -Recurse，只會複製空目錄
+
+# 進階複製選項
+Copy-Item "source.txt" "backup.txt" -Force 
+# -Force 參數會覆寫已存在的目標檔案
+
+Copy-Item "*.txt" "D:\Backup\" -Include "important*" -Exclude "temp*"
+# -Include 和 -Exclude 參數可以篩選要複製的檔案
+```
+#### C2-1-2.) Move-Item 命令詳解
+Move-Item 命令用於移動或重命名檔案和目錄。這個操作相當於剪下貼上，原始位置的檔案會被移除。
+```powershell
+# 基本檔案移動
+Move-Item "file.txt" "NewLocation\"
+# 將檔案移動到新位置，保持原始檔名
+
+# 移動並重命名
+Move-Item "old.txt" "NewFolder\new.txt"
+# 同時完成移動和重命名操作
+
+# 批次移動檔案
+Move-Item "C:\Temp\*.log" "D:\Logs\" -Force
+# 移動所有 .log 檔案，強制覆寫目標位置的同名檔案
+```
+
+### C2-2.) 檔案內容操作
+檔案內容操作允許我們讀取和修改檔案的實際內容，這些命令特別適合處理文字檔案。
+
+#### C2-2-1.)Get-Content 命令詳解
+```powershell
+# 基本讀取
+Get-Content "file.txt"
+# 讀取並顯示整個檔案內容
+
+# 讀取指定行數
+Get-Content "file.txt" -TotalCount 5
+# 只讀取檔案的前 5 行，適合查看大檔案的開頭
+
+# 讀取最後幾行
+Get-Content "log.txt" -Tail 10
+# 讀取檔案的最後 10 行，適合查看最新的日誌記錄
+
+# 即時監控檔案變化
+Get-Content "log.txt" -Wait
+# -Wait 參數讓命令持續執行，顯示新增的內容
+```
+
+#### C2-2-2.)Set-Content 和 Add-Content 命令詳解
+```powershell
+# 覆寫檔案內容
+Set-Content "file.txt" "新內容"
+# 完全取代檔案現有內容
+
+# 附加內容
+Add-Content "log.txt" "新的日誌條目"
+# 在檔案末尾新增內容，不影響現有內容
+
+# 進階內容操作
+Add-Content "log.txt" (Get-Date).ToString()
+# 將當前時間戳記新增到檔案
+```
+
+### C2-3.) 檔案屬性操作
+檔案屬性操作允許我們查看和修改檔案的中繼資料和系統屬性。
+
+#### C2-3-1.) Get-ItemProperty 和 Set-ItemProperty 詳解
+```powershell
+# 取得檔案的所有屬性
+Get-ItemProperty "file.txt"
+# 顯示檔案的完整屬性清單
+
+# 取得特定屬性
+(Get-ItemProperty "file.txt").LastWriteTime
+# 取得檔案的最後修改時間
+
+# 設定檔案屬性
+Set-ItemProperty "file.txt" -Name IsReadOnly -Value $true
+# 將檔案設為唯讀
+
+# 修改多個檔案的屬性
+Get-ChildItem *.txt | ForEach-Object {
+    Set-ItemProperty $_.FullName -Name IsReadOnly -Value $false
+}
+# 移除所有 .txt 檔案的唯讀屬性
+```
+#### C2-3-2.) Get-Item 的進階屬性存取
+```powershell
+# 取得檔案的詳細時間資訊
+$file = Get-Item "file.txt"
+$file.CreationTime       # 建立時間
+$file.LastAccessTime     # 最後存取時間
+$file.LastWriteTime      # 最後修改時間
+
+# 檔案大小資訊
+$file.Length            # 檔案大小（位元組）
+```
 # D. 進階功能
 ## D1. 管道操作 管道命令 (Pipeline)
 管道是 PowerShell 最強大的功能之一：
