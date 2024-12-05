@@ -39,6 +39,7 @@ PowerShell 的動詞代表了操作的類型：
 - Get-Command                    # 列出所有命令
 - Get-Command -Verb Get          # 查詢特定動詞的命令
 - Get-Command -Noun Process      # 查詢特定名詞的命令
+- Get-Command -Verb Get Get -Noun Content 
 
 ### B1-2.) 取得說明
 - Get-Help 命令名稱              # 基本說明
