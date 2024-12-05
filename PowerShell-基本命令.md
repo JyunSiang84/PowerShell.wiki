@@ -37,9 +37,29 @@ PowerShell 的動詞代表了操作的類型：
 命令探索是學習和使用 PowerShell 的基礎：
 ### B1-1.) 查詢命令
 - Get-Command                    # 列出所有命令
-- Get-Command -Verb Get          # 查詢特定動詞的命令
-- Get-Command -Noun Process      # 查詢特定名詞的命令
-- Get-Command -Verb Get Get -Noun Content 
+
+- Get-Command -Verb Get          # 查詢特定動詞的命令,請告訴我所有可以'查詢'的動詞命令有哪些
+```powershell
+# 執行這個命令會得到類似這樣的結果：
+Get-Command -Verb Get
+# 輸出可能包括：
+# Get-Process（獲取處理程序資訊）
+# Get-Service（獲取服務資訊）
+# Get-Content（獲取檔案內容）
+# Get-Date（獲取日期時間）
+# ...等等
+```
+- Get-Command -Noun Content      # 查詢特定名詞的命令,請告訴我所有可以'查詢'的Content名詞命令有哪些
+```powershell
+# 執行這個命令會得到與 Content 相關的所有命令：
+Get-Command -Noun Content
+# 可能的輸出包括：
+# Get-Content（讀取內容）
+# Set-Content（設定內容）
+# Add-Content（新增內容）
+# Clear-Content（清除內容）
+```
+- Get-Command -Name Get-Content  # 查詢特定名稱的命令,請告訴我所有可以'查詢'的Get-Content命令內容
 
 ### B1-2.) 取得說明
 - Get-Help 命令名稱              # 基本說明
